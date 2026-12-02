@@ -352,6 +352,8 @@ select{appearance:none;-webkit-appearance:none;min-height:50px;padding-right:42p
   .hero h1{margin-top:14px}
 }
 .demo{left:auto;right:14px;bottom:14px;border-radius:999px;background:rgba(15,14,11,.86);backdrop-filter:blur(8px);font-size:.75rem;padding:6px 12px}
+.mapa{overflow:hidden;padding:0}
+.mapa iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
 </style>
 </head>
 <body>
@@ -469,7 +471,7 @@ select{appearance:none;-webkit-appearance:none;min-height:50px;padding-right:42p
       <p><strong>Instagram:</strong> <a id="c-insta" href="#" target="_blank" rel="noopener"></a></p>
       <a class="bt bt-sol" href="#agendar" style="margin-top:8px">Agendar agora</a>
     </div>
-    <div class="mapa">Mapa da arena (Google Maps)<br><small>aparece aqui com o endereço do cliente</small></div>
+    <div class="mapa"><iframe title="Mapa da arena" src="https://www.google.com/maps?q=Rua+Apar%C3%ADcio+Castro,+140,+Colina,+Gua%C3%ADba+-+RS,+92700-100&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </div>
 </section>
 
@@ -580,7 +582,7 @@ select{appearance:none;-webkit-appearance:none;min-height:50px;padding-right:42p
 /* ===================== CONFIGURAÇÃO (ajustar com os dados reais) ===================== */
 const CONFIG = {
   nome: "Sua Arena",
-  endereco: "Endereço da sua arena",
+  endereco: "R. Aparício Castro, 140 – Colina, Guaíba/RS – CEP 92700-100",
   whatsapp: "5551999999999",          // só números, com 55 + DDD
   instagram: "",                       // deixe vazio para esconder o botão do Instagram
   abre: 7, fecha: 23,                  // horários de início: 7h até 22h (última hora termina às 23h)
