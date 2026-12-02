@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Torneios — Beach Arena</title>
+<title>Torneios — Sua Arena</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b0b0a">
-<link rel="icon" href="img/logo-instagram.jpg">
+<link rel="icon" href="img/seu-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -162,7 +162,7 @@ main{padding:24px 0 60px}
 
 <header class="topo">
   <div class="cx">
-    <a href="#/" style="display:flex;align-items:center;gap:10px"><img src="img/logo-instagram.jpg" alt="" width="36" height="36" style="border-radius:50%"><strong>Torneios<span class="sub-marca"> · Beach Arena</span></strong></a>
+    <a href="#/" style="display:flex;align-items:center;gap:10px"><img src="img/seu-logo.svg" alt="Seu logo aqui" width="36" height="36" style="border-radius:50%"><strong>Torneios<span class="sub-marca"> · Sua Arena</span></strong></a>
     <nav><a href="#/">Torneios</a><a href="index.html#painel">Agenda</a><a href="#" id="sair">Sair</a></nav>
   </div>
 </header>
@@ -294,7 +294,7 @@ function semear() {
   let s = 11; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
   const placarAleat = () => { const b = Math.floor(rnd() * 5); return rnd() < .15 ? [7, 6] : rnd() < .2 ? [7, 5] : [6, b]; };
   const hoje = new Date(); const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-  const t = { id: uid(), nome: "Open de Verão Beach Arena", data: iso(hoje), local: "Beach Arena", categorias: [] };
+  const t = { id: uid(), nome: "Open de Verão", data: iso(hoje), local: "Sua Arena", categorias: [] };
 
   // Mista B: 8 duplas, 2 grupos de 4, grupos quase terminados, alguns jogos ao vivo
   const mista = { id: uid(), nome: "Mista B", formato: "grupos", sets: 1, tamGrupo: 4, classificam: 2, duplas: [], grupos: [], jogos: [], etapa: "inscricoes" };
@@ -393,7 +393,7 @@ function modalTorneio() {
   const hoje = new Date(), iso = hoje.getFullYear() + "-" + pad(hoje.getMonth() + 1) + "-" + pad(hoje.getDate());
   abrirModal(`<h3>Novo torneio</h3><form id="f-t">
     <label>Nome</label><input name="nome" required maxlength="80" placeholder="Ex.: Copa de Inverno 2027">
-    <div class="g2"><div><label>Data</label><input name="data" type="date" value="${iso}" required></div><div><label>Local</label><input name="local" value="Beach Arena"></div></div>
+    <div class="g2"><div><label>Data</label><input name="data" type="date" value="${iso}" required></div><div><label>Local</label><input name="local" value="Sua Arena"></div></div>
     <label>Categorias <span class="muted" style="font-weight:400">(separadas por vírgula)</span></label><input name="cats" value="Masculina A, Feminina B, Mista C" required>
     <p class="muted" style="font-size:.85rem;margin:.8em 0 0">Configuração inicial de todas as categorias (dá para mudar em cada uma depois):</p>
     ${camposCategoria()}

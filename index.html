@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beach Arena RS — Agende sua quadra</title>
+<title>Sua Arena — Agende sua quadra (demonstração)</title>
 <meta name="description" content="Quadras de beach tennis, futevôlei e vôlei de praia. Veja os horários livres e agende online.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#161513">
-<link rel="icon" href="img/logo-instagram.jpg">
-<link rel="apple-touch-icon" href="img/logo-instagram.jpg">
+<link rel="icon" href="img/seu-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -181,8 +180,8 @@ footer a{color:#fff}
 <header class="topo">
   <div class="cx">
     <a class="marca" href="#inicio" aria-label="Início">
-      <img src="img/logo-instagram.jpg" alt="Beach Arena" width="42" height="42" style="border-radius:50%;display:block">
-      <span>BEACH <b>ARENA</b></span>
+      <img src="img/seu-logo.svg" alt="Seu logo aqui" width="42" height="42" style="border-radius:50%;display:block">
+      <span>SUA <b>ARENA</b></span>
     </a>
     <nav class="menu">
       <a href="#estrutura">Estrutura</a>
@@ -303,7 +302,7 @@ footer a{color:#fff}
 
 <footer>
   <div class="cx">
-    <span>© <span id="ano"></span> Beach Arena · Todos os direitos reservados</span>
+    <span>© <span id="ano"></span> Sua Arena · Modelo de demonstração</span>
     <a href="#painel">Área do administrador</a>
   </div>
 </footer>
@@ -361,7 +360,7 @@ footer a{color:#fff}
 
 <!-- painel do administrador -->
 <section id="painel" aria-label="Painel do administrador">
-  <div class="painel-topo"><div class="cx"><strong>Painel · Beach Arena</strong><span style="display:flex;gap:18px"><a href="torneios.html" style="color:#fff">🏆 Torneios</a><a href="#inicio" style="color:#fff">Site</a><a href="#" id="painel-sair" style="color:#fff">Sair</a></span></div></div>
+  <div class="painel-topo"><div class="cx"><strong>Painel · Sua Arena</strong><span style="display:flex;gap:18px"><a href="torneios.html" style="color:#fff">🏆 Torneios</a><a href="#inicio" style="color:#fff">Site</a><a href="#" id="painel-sair" style="color:#fff">Sair</a></span></div></div>
   <div class="cx">
     <form class="login-painel card" id="form-pin">
       <h3>Área do administrador</h3>
@@ -398,10 +397,10 @@ footer a{color:#fff}
 <script>
 /* ===================== CONFIGURAÇÃO (ajustar com os dados reais) ===================== */
 const CONFIG = {
-  nome: "Beach Arena",
-  endereco: "Endereço a confirmar — RS",
+  nome: "Sua Arena",
+  endereco: "Endereço da sua arena",
   whatsapp: "5551999999999",          // só números, com 55 + DDD
-  instagram: "beacharenars",
+  instagram: "",                       // deixe vazio para esconder o botão do Instagram
   abre: 7, fecha: 23,                  // horários de início: 7h até 22h (última hora termina às 23h)
   quadras: [
     { id: "q1", nome: "Quadra 1" },
@@ -416,8 +415,8 @@ const CONFIG = {
   sinal: {
     percentual: 0.30,                  // 30% do valor pago por Pix para confirmar
     prazoMin: 15,                      // minutos para pagar; depois o horário é liberado
-    chave: "pix@beacharena.com.br",    // DEMONSTRAÇÃO: trocar pela chave real
-    nome: "BEACH ARENA", cidade: "RS"
+    chave: "pix@example.com",          // DEMONSTRAÇÃO: trocar pela chave real
+    nome: "SUA ARENA", cidade: "RS"
   }
 };
 
@@ -512,7 +511,8 @@ function preencherTextos() {
   $("#n-quadras").textContent = CONFIG.quadras.length;
   $("#n-horario").textContent = `${CONFIG.abre}h–${CONFIG.fecha}h`;
   const insta = "https://www.instagram.com/" + CONFIG.instagram + "/";
-  $("#link-insta").href = insta; $("#c-insta").href = insta; $("#c-insta").textContent = "@" + CONFIG.instagram;
+  if (CONFIG.instagram) { $("#link-insta").href = insta; $("#c-insta").href = insta; $("#c-insta").textContent = "@" + CONFIG.instagram; }
+  else { $("#link-insta").classList.add("oculto"); $("#c-insta").parentElement.classList.add("oculto"); }
   $("#c-zap").href = "https://wa.me/" + CONFIG.whatsapp;
   $("#c-zap").textContent = foneFmt(CONFIG.whatsapp.replace(/^55/, ""));
   $("#c-end").textContent = CONFIG.endereco;
@@ -575,7 +575,7 @@ function resumoHTML(r) {
 function abrirModal() {
   mostrarPasso("passo-form");
   $("#resumo").innerHTML = resumoHTML(escolha); $("#res-msg").innerHTML = "";
-  try { const salvo = JSON.parse(localStorage.getItem("beacharena-cliente") || "null"); if (salvo) { $("#f-nome").value ||= salvo.nome; $("#f-fone").value ||= salvo.fone; } } catch (e) {}
+  try { const salvo = JSON.parse(localStorage.getItem("arena-demo-cliente") || "null"); if (salvo) { $("#f-nome").value ||= salvo.nome; $("#f-fone").value ||= salvo.fone; } } catch (e) {}
   $("#modal").classList.add("aberto");
   setTimeout(() => ($("#f-nome").value ? $("#bt-confirmar") : $("#f-nome")).focus(), 50);
 }
@@ -619,7 +619,7 @@ $("#form-res").addEventListener("submit", async e => {
   const bt = $("#bt-confirmar"); bt.disabled = true; $("#res-msg").innerHTML = "";
   try {
     const r = await Dados.criarReserva({ ...escolha, nome: $("#f-nome").value, fone: $("#f-fone").value, jogadores: $("#f-jog").value, obs: $("#f-obs").value });
-    try { localStorage.setItem("beacharena-cliente", JSON.stringify({ nome: r.nome, fone: foneFmt(r.fone) })); } catch (e2) {}
+    try { localStorage.setItem("arena-demo-cliente", JSON.stringify({ nome: r.nome, fone: foneFmt(r.fone) })); } catch (e2) {}
     $("#f-obs").value = "";
     mostrarPix(r); desenharGrade();
   } catch (err) {
