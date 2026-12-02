@@ -54,10 +54,10 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;letter-spacing:-.02em}
 @media (max-width:820px){.menu a:not(.bt){display:none}}
 
 /* hero */
-.hero{position:relative;background:linear-gradient(180deg,#161513 0%,#2b2516 100%);color:#fff;padding:72px 0 0}
-.hero .cx{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end}
+.hero{position:relative;color:#fff;padding:96px 0 0;background:linear-gradient(90deg,rgba(14,13,11,.94) 0%,rgba(14,13,11,.82) 38%,rgba(14,13,11,.25) 75%,rgba(14,13,11,.1) 100%),linear-gradient(0deg,rgba(14,13,11,.55) 0%,rgba(14,13,11,0) 35%),url(img/quadras-beach-tennis.jpg) center 60%/cover no-repeat #161513}
+.hero .cx{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,640px);gap:32px;align-items:end}
 .hero h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800;letter-spacing:-.03em}
-.hero h1 span{color:#e6c766}
+.hero h1 span{color:#e6c766;display:block}
 .hero p.lead{font-size:1.15rem;opacity:.92;max-width:520px;margin:0 0 28px}
 .hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
 .hero .bt-linha{color:#fff}
@@ -68,6 +68,7 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;letter-spacing:-.02em}
 .numeros span{font-size:.85rem;color:var(--cinza)}
 @media (max-width:820px){
   .hero .cx{grid-template-columns:1fr}
+  .hero{padding-top:64px;background:linear-gradient(180deg,rgba(14,13,11,.78) 0%,rgba(14,13,11,.88) 100%),url(img/quadras-beach-tennis.jpg) center/cover no-repeat #161513}
   .hero-arte{display:none}
 }
 .areia{background:var(--areia);padding-top:72px}
@@ -209,14 +210,6 @@ footer a{color:#fff}
         <div><strong>1 min</strong><span>para reservar</span></div>
       </div>
     </div>
-    <svg class="hero-arte" viewBox="0 0 420 260" aria-hidden="true">
-      <circle cx="300" cy="90" r="60" fill="#e6c766" opacity=".9"/>
-      <line x1="60" y1="250" x2="60" y2="140" stroke="#fff" stroke-width="5"/>
-      <line x1="360" y1="250" x2="360" y2="140" stroke="#fff" stroke-width="5"/>
-      <rect x="60" y="140" width="300" height="46" fill="none" stroke="#fff" stroke-width="2"/>
-      <path d="M60 152H360M60 164H360M60 176H360M90 140V186M120 140V186M150 140V186M180 140V186M210 140V186M240 140V186M270 140V186M300 140V186M330 140V186" stroke="#fff" stroke-width="1" opacity=".55"/>
-      <circle cx="250" cy="105" r="13" fill="#fff"/><path d="M238 101q12 6 24 0M240 112q10-5 20 0" stroke="#c9a227" stroke-width="2" fill="none"/>
-    </svg>
   </div>
 </section>
 
@@ -302,7 +295,7 @@ footer a{color:#fff}
 
 <footer>
   <div class="cx">
-    <span>© <span id="ano"></span> Sua Arena · Modelo de demonstração</span>
+    <span>© <span id="ano"></span> Sua Arena · Modelo de demonstração<br><small style="opacity:.7">Foto: <a href="https://commons.wikimedia.org/wiki/File:Beachtenis_na_Kapitolu.JPG" target="_blank" rel="noopener">SonSanchez / Wikimedia Commons</a>, licença <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></small></span>
     <a href="#painel">Área do administrador</a>
   </div>
 </footer>
