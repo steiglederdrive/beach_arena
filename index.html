@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beach Arena RS — Agende sua quadra</title>
+<meta name="description" content="Quadras de beach tennis, futevôlei e vôlei de praia. Veja os horários livres e agende online.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#161513">
+<link rel="icon" href="img/logo-instagram.jpg">
+<link rel="apple-touch-icon" href="img/logo-instagram.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mar:#161513; --mar-esc:#0b0b0a; --mar-claro:#f6efdc;
+  --sol:#c9a227; --sol-esc:#9c7a12;
+  --areia:#f3eee3; --areia-esc:#e2d5b5;
+  --tinta:#16262b; --cinza:#5d6b70; --linha:#e3e0d8; --fundo:#fdfbf6; --branco:#fff;
+  --ok:#1f8a4c; --erro:#c0392b;
+  --raio:16px; --sombra:0 10px 30px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;font-family:"Outfit",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tinta);background:var(--fundo);line-height:1.5}
+img,svg{max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.cx{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.sec{padding:72px 0}
+.sec-tit{max-width:640px;margin-bottom:32px}
+.sec-tit p{color:var(--cinza);margin:0}
+.etq{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sol-esc);margin-bottom:8px}
+
+/* botões */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font-weight:700;text-decoration:none;transition:transform .15s,background .15s}
+.bt:active{transform:scale(.97)}
+.bt-sol{background:var(--sol);color:#111}.bt-sol:hover{background:var(--sol-esc)}
+.bt-mar{background:var(--mar);color:#fff}.bt-mar:hover{background:var(--mar-esc)}
+.bt-linha{background:transparent;border:2px solid currentColor}
+.bt-peq{padding:8px 16px;font-size:.9rem}
+.bt[disabled]{opacity:.5;cursor:not-allowed}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .cx{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.marca b{color:var(--sol)}
+.menu{display:flex;gap:24px;align-items:center}
+.menu a{text-decoration:none;font-weight:500;color:var(--cinza)}
+.menu a:hover{color:var(--mar)}
+@media (max-width:820px){.menu a:not(.bt){display:none}}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,#161513 0%,#2b2516 100%);color:#fff;padding:72px 0 0}
+.hero .cx{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{color:#e6c766}
+.hero p.lead{font-size:1.15rem;opacity:.92;max-width:520px;margin:0 0 28px}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.hero .bt-linha{color:#fff}
+.hero-arte{align-self:end;margin-bottom:-4px}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#fff;color:var(--tinta);border-radius:var(--raio);box-shadow:var(--sombra);padding:20px;margin:0 0 -40px}
+.numeros div{text-align:center}
+.numeros strong{display:block;font-size:1.6rem;color:var(--mar);font-weight:800}
+.numeros span{font-size:.85rem;color:var(--cinza)}
+@media (max-width:820px){
+  .hero .cx{grid-template-columns:1fr}
+  .hero-arte{display:none}
+}
+.areia{background:var(--areia);padding-top:72px}
+
+/* cards */
+.grade3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:24px}
+.card .ic{width:48px;height:48px;border-radius:12px;background:var(--mar-claro);color:var(--mar);display:grid;place-items:center;margin-bottom:14px}
+.card h3{font-size:1.15rem}
+.card p{color:var(--cinza);margin:0}
+
+/* preços */
+.preco{display:flex;flex-direction:column;gap:6px}
+.preco .valor{font-size:2.2rem;font-weight:800;color:var(--mar)}
+.preco .valor small{font-size:1rem;color:var(--cinza);font-weight:500}
+.preco.destaque{background:var(--mar);color:#fff;border-color:var(--mar)}
+.preco.destaque .valor,.preco.destaque p{color:#fff}
+.nota{font-size:.9rem;color:var(--cinza);margin-top:16px}
+
+/* agenda */
+.agenda{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);padding:20px}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.dia{flex:0 0 auto;width:64px;border:1.5px solid var(--linha);background:#fff;border-radius:12px;padding:8px 4px;text-align:center;line-height:1.2}
+.dia small{display:block;font-size:.72rem;text-transform:uppercase;color:var(--cinza);font-weight:600}
+.dia strong{display:block;font-size:1.3rem}
+.dia.sel{background:var(--mar);border-color:var(--mar);color:#fff}
+.dia.sel small{color:#e6dcc0}
+.legenda{display:flex;flex-wrap:wrap;gap:16px;font-size:.85rem;color:var(--cinza);margin:16px 0}
+.legenda i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.tab-wrap{overflow-x:auto}
+.tab{width:100%;border-collapse:separate;border-spacing:6px}
+@media (max-width:640px){.agenda{padding:12px}.tab{border-spacing:4px}.tab td.h{width:40px;font-size:.8rem}.slot{font-size:.8rem;padding:4px 2px}.tab th{font-size:.78rem}}
+.tab th{font-size:.85rem;color:var(--cinza);font-weight:600;padding:4px}
+.tab td.h{font-weight:700;font-size:.9rem;color:var(--mar);white-space:nowrap;width:56px}
+.slot{width:100%;min-height:44px;border-radius:10px;border:1.5px solid #bfe2d0;background:#effaf4;color:var(--ok);font-weight:700;font-size:.85rem;padding:6px}
+.slot:hover{background:var(--ok);color:#fff;border-color:var(--ok)}
+.slot.ocup{background:#f3f1ec;border-color:#e6e2d8;color:#a39d90;cursor:not-allowed;font-weight:500}
+.slot.bloq{background:repeating-linear-gradient(45deg,#f7f3ea,#f7f3ea 6px,#efe9dc 6px,#efe9dc 12px);border-color:#e6e2d8;color:#a39d90;cursor:not-allowed;font-weight:500}
+.slot.passou{background:transparent;border-style:dashed;border-color:var(--linha);color:#c4beb2;cursor:not-allowed;font-weight:500}
+.slot.ocup:hover,.slot.bloq:hover,.slot.passou:hover{color:#a39d90}
+
+/* formulários */
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;color:var(--tinta)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--mar);outline-offset:1px;border-color:var(--mar)}
+.linha2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{padding:12px 14px;border-radius:12px;margin-top:14px;font-size:.95rem}
+.msg.erro{background:#fdecea;color:var(--erro)}
+.msg.ok{background:#e9f7ef;color:var(--ok)}
+
+/* minhas reservas */
+.busca{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+@media (max-width:640px){.busca{grid-template-columns:1fr}.linha2{grid-template-columns:1fr}}
+.lista{display:grid;gap:12px;margin-top:20px}
+.res{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px}
+.res .cod{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--mar)}
+.res.cancelada{opacity:.6}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700}
+.pill.v{background:#e9f7ef;color:var(--ok)}.pill.c{background:#fdecea;color:var(--erro)}.pill.p{background:#faf2dc;color:var(--sol-esc)}
+
+/* contato */
+.contato{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:820px){.contato{grid-template-columns:1fr}}
+.mapa{min-height:260px;border-radius:var(--raio);background:linear-gradient(135deg,var(--mar-claro),var(--areia));display:grid;place-items:center;color:var(--cinza);text-align:center;padding:20px;border:1px dashed var(--areia-esc)}
+.info p{margin:0 0 12px}
+
+/* rodapé */
+footer{background:var(--mar-esc);color:#d8d0bc;padding:32px 0;font-size:.9rem}
+footer .cx{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+
+/* modal */
+.fundo-modal{position:fixed;inset:0;background:rgba(10,10,8,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.fundo-modal.aberto{display:flex}
+.modal{background:#fff;border-radius:20px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{font-size:1.4rem}
+.resumo{background:var(--areia);border-radius:12px;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.95rem}
+.resumo dt{color:var(--cinza)}.resumo dd{margin:0;font-weight:700}
+.modal .acoes{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.valor-sinal{font-size:1.5rem;font-weight:800;color:var(--tinta)}
+.pix-qr{display:flex;justify-content:center;margin:14px 0 6px}
+.pix-qr img,.pix-qr canvas{width:200px;height:200px;border:8px solid #fff;outline:1.5px solid var(--linha);border-radius:12px}
+.pix-cc{display:flex;gap:8px}.pix-cc input{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;padding:10px}
+.pix-timer{font-size:.9rem;color:var(--cinza);margin:12px 0 0}
+.codigo-grande{font-family:ui-monospace,Menlo,monospace;font-size:2rem;font-weight:800;letter-spacing:.1em;color:var(--mar);text-align:center;background:var(--mar-claro);border-radius:12px;padding:12px;margin:12px 0}
+
+/* painel do dono */
+#painel{position:fixed;inset:0;background:var(--fundo);z-index:40;overflow:auto;display:none}
+#painel.aberto{display:block}
+.painel-topo{background:var(--mar-esc);color:#fff}
+.painel-topo .cx{display:flex;justify-content:space-between;align-items:center;height:60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.kpi{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px}
+.kpi span{font-size:.82rem;color:var(--cinza)}
+.kpi strong{display:block;font-size:1.5rem;color:var(--mar)}
+.pslot{width:100%;min-height:52px;border-radius:10px;border:1.5px dashed var(--linha);background:#fff;font-size:.78rem;text-align:left;padding:6px 8px;color:var(--cinza);line-height:1.25}
+.pslot.r{border:1.5px solid #bfe2d0;background:#effaf4;color:var(--tinta)}
+.pslot.r.pg{border-color:#9fd3b6;background:#d8f2e3}
+.pslot.r.pend{border-style:dashed;background:#fffaf0;border-color:#e2c56b}
+.pslot.b{background:repeating-linear-gradient(45deg,#f7f3ea,#f7f3ea 6px,#efe9dc 6px,#efe9dc 12px);border-style:solid}
+.pslot b{display:block;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.login-painel{max-width:360px;margin:60px auto}
+
+.demo{position:fixed;left:12px;bottom:12px;z-index:30;background:var(--tinta);color:#fff;font-size:.78rem;padding:6px 12px;border-radius:999px;opacity:.85}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="cx">
+    <a class="marca" href="#inicio" aria-label="Início">
+      <img src="img/logo-instagram.jpg" alt="Beach Arena" width="42" height="42" style="border-radius:50%;display:block">
+      <span>BEACH <b>ARENA</b></span>
+    </a>
+    <nav class="menu">
+      <a href="#estrutura">Estrutura</a>
+      <a href="#precos">Preços</a>
+      <a href="#minhas">Minhas reservas</a>
+      <a href="#contato">Contato</a>
+      <a class="bt bt-sol bt-peq" href="#agendar">Agendar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="cx">
+    <div>
+      <span class="etq" style="color:#e6c766">Beach tennis · Futevôlei · Vôlei de praia</span>
+      <h1>Seu jogo começa <span>na areia.</span></h1>
+      <p class="lead">Quadras de areia com iluminação para jogar de dia ou à noite. Veja os horários livres e reserve em menos de um minuto.</p>
+      <div class="acoes">
+        <a class="bt bt-sol" href="#agendar">Agendar quadra</a>
+        <a class="bt bt-linha" id="link-insta" href="#" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>
+      <div class="numeros">
+        <div><strong id="n-quadras">3</strong><span>quadras</span></div>
+        <div><strong id="n-horario">7h–23h</strong><span>todos os dias</span></div>
+        <div><strong>1 min</strong><span>para reservar</span></div>
+      </div>
+    </div>
+    <svg class="hero-arte" viewBox="0 0 420 260" aria-hidden="true">
+      <circle cx="300" cy="90" r="60" fill="#e6c766" opacity=".9"/>
+      <line x1="60" y1="250" x2="60" y2="140" stroke="#fff" stroke-width="5"/>
+      <line x1="360" y1="250" x2="360" y2="140" stroke="#fff" stroke-width="5"/>
+      <rect x="60" y="140" width="300" height="46" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M60 152H360M60 164H360M60 176H360M90 140V186M120 140V186M150 140V186M180 140V186M210 140V186M240 140V186M270 140V186M300 140V186M330 140V186" stroke="#fff" stroke-width="1" opacity=".55"/>
+      <circle cx="250" cy="105" r="13" fill="#fff"/><path d="M238 101q12 6 24 0M240 112q10-5 20 0" stroke="#c9a227" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+</section>
+
+<div class="areia">
+<section class="sec" id="estrutura" style="padding-top:24px">
+  <div class="cx">
+    <div class="sec-tit">
+      <span class="etq">Estrutura</span>
+      <h2>Tudo pronto para você só jogar</h2>
+      <p>Textos de exemplo: ajustar com as informações reais do espaço.</p>
+    </div>
+    <div class="grade3">
+      <div class="card"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18M12 5v14"/></svg></div><h3>Quadras oficiais</h3><p>Areia fina e tratada, redes e marcações no padrão para beach tennis, futevôlei e vôlei.</p></div>
+      <div class="card"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div><h3>Iluminação noturna</h3><p>Jogue depois do trabalho: quadras iluminadas até as 23h.</p></div>
+      <div class="card"><div class="ic"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></div><h3>Aulas e eventos</h3><p>Aulas para iniciantes, turmas, torneios e espaço para aniversários e confraternizações.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="precos" style="padding-top:0">
+  <div class="cx">
+    <div class="sec-tit">
+      <span class="etq">Preços</span>
+      <h2>Valor por hora de quadra</h2>
+      <p>O valor é por quadra, não por pessoa. Divida com a galera.</p>
+    </div>
+    <div class="grade3" id="cards-preco"></div>
+    <p class="nota" id="nota-cancel"></p>
+  </div>
+</section>
+</div>
+
+<section class="sec" id="agendar">
+  <div class="cx">
+    <div class="sec-tit">
+      <span class="etq">Agendamento</span>
+      <h2>Escolha o dia e o horário</h2>
+      <p>Toque num horário verde para reservar. A confirmação sai na hora.</p>
+    </div>
+    <div class="agenda">
+      <div class="dias" id="dias" role="tablist" aria-label="Dias"></div>
+      <div class="legenda">
+        <span><i style="background:#effaf4;border:1.5px solid #bfe2d0"></i>Livre (valor da hora)</span>
+        <span><i style="background:#f3f1ec;border:1.5px solid #e6e2d8"></i>Reservado</span>
+        <span><i style="background:repeating-linear-gradient(45deg,#f7f3ea,#f7f3ea 3px,#efe9dc 3px,#efe9dc 6px);border:1.5px solid #e6e2d8"></i>Indisponível</span>
+      </div>
+      <div class="tab-wrap"><table class="tab" id="grade"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="minhas" style="background:var(--mar-claro)">
+  <div class="cx">
+    <div class="sec-tit">
+      <span class="etq">Minhas reservas</span>
+      <h2>Consultar ou cancelar</h2>
+      <p>Informe o WhatsApp usado na reserva e o código que você recebeu.</p>
+    </div>
+    <form class="busca" id="form-busca">
+      <div><label for="b-fone">WhatsApp</label><input id="b-fone" inputmode="tel" placeholder="(51) 99999-9999" required></div>
+      <div><label for="b-cod">Código da reserva</label><input id="b-cod" placeholder="BA7K2Q" required style="text-transform:uppercase"></div>
+      <button class="bt bt-mar" type="submit">Buscar</button>
+    </form>
+    <div id="busca-msg"></div>
+    <div class="lista" id="lista-minhas"></div>
+  </div>
+</section>
+
+<section class="sec" id="contato">
+  <div class="cx contato">
+    <div class="info">
+      <span class="etq">Contato</span>
+      <h2>Venha jogar com a gente</h2>
+      <p><strong>Endereço:</strong> <span id="c-end"></span></p>
+      <p><strong>Horário:</strong> <span id="c-hora"></span></p>
+      <p><strong>WhatsApp:</strong> <a id="c-zap" href="#" target="_blank" rel="noopener"></a></p>
+      <p><strong>Instagram:</strong> <a id="c-insta" href="#" target="_blank" rel="noopener"></a></p>
+      <a class="bt bt-sol" href="#agendar" style="margin-top:8px">Agendar agora</a>
+    </div>
+    <div class="mapa">Mapa do Google<br><small>(entra aqui quando tivermos o endereço)</small></div>
+  </div>
+</section>
+
+<footer>
+  <div class="cx">
+    <span>© <span id="ano"></span> Beach Arena · Todos os direitos reservados</span>
+    <a href="#painel">Área do administrador</a>
+  </div>
+</footer>
+
+<!-- modal de reserva -->
+<div class="fundo-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-tit">
+  <div class="modal">
+    <div id="passo-form">
+      <h3 id="modal-tit">Confirmar reserva</h3>
+      <dl class="resumo" id="resumo"></dl>
+      <form id="form-res" novalidate>
+        <label for="f-nome">Seu nome</label>
+        <input id="f-nome" autocomplete="name" maxlength="60" required>
+        <div class="linha2">
+          <div><label for="f-fone">WhatsApp</label><input id="f-fone" inputmode="tel" autocomplete="tel" placeholder="(51) 99999-9999" required></div>
+          <div><label for="f-jog">Jogadores</label><select id="f-jog"><option>2</option><option selected>4</option><option>6</option><option>8</option></select></div>
+        </div>
+        <label for="f-obs">Observação (opcional)</label>
+        <input id="f-obs" maxlength="120" placeholder="Ex.: precisa de raquete emprestada">
+        <div id="res-msg"></div>
+        <div class="acoes">
+          <button type="button" class="bt bt-linha bt-peq" style="color:var(--cinza)" data-fechar>Voltar</button>
+          <button type="submit" class="bt bt-sol" id="bt-confirmar">Confirmar reserva</button>
+        </div>
+      </form>
+    </div>
+    <div id="passo-pix" class="oculto">
+      <h3>Pague o sinal para garantir</h3>
+      <p style="margin:0 0 6px">Sinal de <strong id="pix-pct"></strong>: <span class="valor-sinal" id="pix-valor"></span></p>
+      <p class="muted" style="margin:0;color:var(--cinza);font-size:.9rem" id="pix-resto"></p>
+      <div class="pix-qr" id="pix-qr" aria-label="QR Code Pix"></div>
+      <label for="pix-cc" style="margin-top:4px">Pix copia e cola</label>
+      <div class="pix-cc"><input id="pix-cc" readonly><button type="button" class="bt bt-mar bt-peq" id="pix-copiar">Copiar</button></div>
+      <p class="pix-timer">Horário reservado para você por <strong id="pix-tempo">15:00</strong>. Depois disso, ele volta a ficar livre.</p>
+      <div class="msg" id="pix-demo" style="background:#fff7e0;color:#7a5b00;font-size:.85rem">Demonstração: este Pix usa uma chave fictícia, <strong>não pague</strong>. Na versão real, a confirmação chega sozinha segundos depois do pagamento.</div>
+      <div id="pix-msg"></div>
+      <div class="acoes">
+        <button type="button" class="bt bt-linha bt-peq" style="color:var(--cinza)" id="pix-desistir">Desistir</button>
+        <button type="button" class="bt bt-sol" id="pix-simular">Simular pagamento recebido</button>
+      </div>
+    </div>
+    <div id="passo-ok" class="oculto">
+      <h3>Reserva confirmada! 🎉</h3>
+      <div class="msg ok" style="margin:0 0 10px" id="ok-pago"></div>
+      <p>Guarde o código abaixo. Ele serve para consultar ou cancelar.</p>
+      <div class="codigo-grande" id="ok-cod"></div>
+      <dl class="resumo" id="ok-resumo"></dl>
+      <div class="acoes">
+        <button type="button" class="bt bt-linha bt-peq" style="color:var(--cinza)" data-fechar>Fechar</button>
+        <a class="bt bt-mar" id="ok-zap" target="_blank" rel="noopener">Enviar para o WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- painel do administrador -->
+<section id="painel" aria-label="Painel do administrador">
+  <div class="painel-topo"><div class="cx"><strong>Painel · Beach Arena</strong><span style="display:flex;gap:18px"><a href="torneios.html" style="color:#fff">🏆 Torneios</a><a href="#inicio" style="color:#fff">Site</a><a href="#" id="painel-sair" style="color:#fff">Sair</a></span></div></div>
+  <div class="cx">
+    <form class="login-painel card" id="form-pin">
+      <h3>Área do administrador</h3>
+      <p style="color:var(--cinza)">Acesso só para a equipe da arena.</p>
+      <label for="p-email">E-mail</label>
+      <input id="p-email" type="email" autocomplete="username" required>
+      <label for="pin">Senha</label>
+      <input id="pin" type="password" autocomplete="current-password" required>
+      <div id="pin-msg"></div>
+      <button class="bt bt-mar" style="margin-top:16px;width:100%">Entrar</button>
+    </form>
+    <div id="painel-corpo" class="oculto">
+      <div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:20px">
+        <div><label for="p-data" style="margin-top:0">Dia</label><input type="date" id="p-data"></div>
+        <button class="bt bt-linha bt-peq" style="color:var(--mar)" id="p-hoje">Hoje</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <p class="nota" style="margin-top:0">Toque numa reserva para marcar como paga ou cancelar. Toque num horário vazio para bloquear (manutenção, aula, evento).</p>
+      <div class="tab-wrap"><table class="tab" id="p-grade"></table></div>
+      <div style="height:40px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- modal do painel -->
+<div class="fundo-modal" id="pmodal" role="dialog" aria-modal="true">
+  <div class="modal" id="pmodal-corpo"></div>
+</div>
+
+<div class="demo" title="Site de demonstração: o pagamento por Pix é simulado">Demonstração</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ===================== CONFIGURAÇÃO (ajustar com os dados reais) ===================== */
+const CONFIG = {
+  nome: "Beach Arena",
+  endereco: "Endereço a confirmar — RS",
+  whatsapp: "5551999999999",          // só números, com 55 + DDD
+  instagram: "beacharenars",
+  abre: 7, fecha: 23,                  // horários de início: 7h até 22h (última hora termina às 23h)
+  quadras: [
+    { id: "q1", nome: "Quadra 1" },
+    { id: "q2", nome: "Quadra 2" },
+    { id: "q3", nome: "Quadra 3" }
+  ],
+  precos: { dia: 80, noite: 100, fimDeSemana: 100 },
+  noiteAPartir: 18,                    // a partir desta hora vale o preço da noite (seg a sex)
+  diasAgenda: 14,                      // quantos dias à frente dá para reservar
+  cancelarAteHoras: 6,                 // cancelamento grátis até X horas antes
+  maxReservasPorFone: 3,               // reservas futuras ativas por telefone
+  sinal: {
+    percentual: 0.30,                  // 30% do valor pago por Pix para confirmar
+    prazoMin: 15,                      // minutos para pagar; depois o horário é liberado
+    chave: "pix@beacharena.com.br",    // DEMONSTRAÇÃO: trocar pela chave real
+    nome: "BEACH ARENA", cidade: "RS"
+  }
+};
+
+/* ===================== conexão com o banco (chave pública: pode ficar no site) ===================== */
+const SB = window.supabase.createClient("https://ycaeeghhwiieuaugivey.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InljYWVlZ2hod2lpZXVhdWdpdmV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgwNzY0NjYsImV4cCI6MjA3MzY1MjQ2Nn0.OAAOVPTG-IJSy16FSVipG6qtNCu7T15qpiP361TFxFY");
+let MODO_DEMO = true;
+async function carregarConfig() {
+  const [{ data: c }, { data: q }] = await Promise.all([SB.from("config").select("*").eq("id", 1).maybeSingle(), SB.from("quadras").select("id,nome").eq("ativa", true).order("ordem")]);
+  if (c) {
+    Object.assign(CONFIG, { abre: c.abre, fecha: c.fecha, noiteAPartir: c.noite_a_partir, diasAgenda: c.dias_agenda, cancelarAteHoras: c.cancelar_ate_h, maxReservasPorFone: c.max_por_fone });
+    CONFIG.precos = { dia: +c.preco_dia, noite: +c.preco_noite, fimDeSemana: +c.preco_fds };
+    CONFIG.sinal = { ...CONFIG.sinal, percentual: +c.sinal_percentual, prazoMin: c.prazo_pix_min, chave: c.pix_chave || CONFIG.sinal.chave, nome: c.pix_nome, cidade: c.pix_cidade };
+    MODO_DEMO = c.modo_demo;
+  }
+  if (q && q.length) CONFIG.quadras = q;
+}
+
+/* ===================== utilidades ===================== */
+const $ = (s, el = document) => el.querySelector(s);
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const pad = n => String(n).padStart(2, "0");
+const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const hoje = () => iso(new Date());
+const addDias = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const SEM = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const SEM_LONGO = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const dataLonga = s => { const d = parse(s); return SEM_LONGO[d.getDay()] + ", " + pad(d.getDate()) + "/" + pad(d.getMonth() + 1); };
+const soDigitos = s => (s || "").replace(/\D/g, "");
+const foneFmt = s => { const d = soDigitos(s).slice(0, 11); if (d.length <= 2) return d; if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`; if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`; return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nomeQuadra = id => (CONFIG.quadras.find(q => q.id === id) || {}).nome || id;
+const horas = () => { const a = []; for (let h = CONFIG.abre; h < CONFIG.fecha; h++) a.push(h); return a; };
+function preco(data, hora) {
+  const dw = parse(data).getDay();
+  if (dw === 0 || dw === 6) return CONFIG.precos.fimDeSemana;
+  return hora >= CONFIG.noiteAPartir ? CONFIG.precos.noite : CONFIG.precos.dia;
+}
+function jaPassou(data, hora) {
+  const agora = new Date(), h = hoje();
+  return data < h || (data === h && hora <= agora.getHours());
+}
+const valorSinal = v => Math.round(v * CONFIG.sinal.percentual * 100) / 100;
+function crc16(t) { let c = 0xFFFF; for (let i = 0; i < t.length; i++) { c ^= t.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1; c &= 0xFFFF; } return c.toString(16).toUpperCase().padStart(4, "0"); }
+function pixCopiaCola(valor, txid) {
+  const f = (id, v) => id + String(v.length).padStart(2, "0") + v;
+  const limpa = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+  const p = f("00", "01") + f("26", f("00", "br.gov.bcb.pix") + f("01", CONFIG.sinal.chave)) + f("52", "0000") + f("53", "986") +
+    f("54", valor.toFixed(2)) + f("58", "BR") + f("59", limpa(CONFIG.sinal.nome).slice(0, 25)) + f("60", limpa(CONFIG.sinal.cidade).slice(0, 15)) +
+    f("62", f("05", txid.replace(/[^A-Za-z0-9]/g, "").slice(0, 25))) + "6304";
+  return p + crc16(p);
+}
+function mascara(el) { el.addEventListener("input", () => { el.value = foneFmt(el.value); }); }
+
+/* ===================== DADOS (Supabase) ===================== */
+const Dados = (() => {
+  const erro = e => { if (e) throw new Error((e.message || "Erro").replace(/^.*?:\s*(?=[A-ZÀ-Ú])/, "")); };
+  const rpc = async (fn, args) => { const { data, error } = await SB.rpc(fn, args); erro(error); return data; };
+  const vivo = r => r.status === "confirmada" || (r.status === "pendente" && Date.parse(r.expira_em) > Date.now());
+  const doBanco = r => ({ ...r, id: r.id ?? r.codigo, valor: +r.valor, sinal: +r.sinal, sinalPago: r.sinal_pago, expiraEm: r.expira_em });
+  return {
+    async ocupados(data) {
+      const m = {}; (await rpc("horarios_ocupados", { p_data: data }) || []).forEach(o => m[o.quadra + "|" + o.hora] = o.tipo); return m;
+    },
+    async criarReserva({ quadra, data, hora, nome, fone, jogadores, obs }) {
+      const rows = await rpc("criar_reserva", { p_quadra: quadra, p_data: data, p_hora: hora, p_nome: nome, p_fone: fone, p_jogadores: +jogadores || 4, p_obs: obs || null });
+      const x = rows[0];
+      return { codigo: x.codigo, id: x.codigo, quadra, data, hora, nome: nome.trim(), fone: soDigitos(fone), valor: +x.valor, sinal: +x.sinal, expiraEm: x.expira_em, status: x.sinal > 0 ? "pendente" : "confirmada" };
+    },
+    async confirmarPagamento(r) { await rpc("simular_pagamento_demo", { p_codigo: r.codigo, p_fone: r.fone }); return { ...r, status: "confirmada", sinalPago: true }; },
+    async situacao() { return null; },
+    async minhas(fone, cod) {
+      const l = await rpc("minhas_reservas", { p_fone: fone, p_codigo: (cod || "").trim().toUpperCase() });
+      return l && l.length ? l.map(doBanco) : null;
+    },
+    async cancelar(cod, fone) { await rpc("cancelar_reserva", { p_codigo: cod, p_fone: fone }); },
+    // ---- painel (precisa estar logado como equipe) ----
+    async dia(data) {
+      const [a, b] = await Promise.all([SB.from("reservas").select("*").eq("data", data).in("status", ["pendente", "confirmada"]), SB.from("bloqueios").select("*").eq("data", data)]);
+      erro(a.error); erro(b.error);
+      return { reservas: a.data.filter(vivo).map(doBanco), bloqueios: b.data };
+    },
+    async alternarPago(id) { const { data } = await SB.from("reservas").select("pago").eq("id", id).single(); const { error } = await SB.from("reservas").update({ pago: !data.pago }).eq("id", id); erro(error); },
+    async cancelarAdmin(id) { const { error } = await SB.from("reservas").update({ status: "cancelada", cancelada_em: new Date().toISOString() }).eq("id", id); erro(error); },
+    async bloquear(quadra, data, hora, motivo) { const { error } = await SB.from("bloqueios").insert({ quadra, data, hora, motivo: motivo || "Bloqueado" }); erro(error); },
+    async desbloquear(quadra, data, hora) { const { error } = await SB.from("bloqueios").delete().match({ quadra, data, hora }); erro(error); }
+  };
+})();
+
+/* ===================== textos fixos ===================== */
+function preencherTextos() {
+  $("#n-quadras").textContent = CONFIG.quadras.length;
+  $("#n-horario").textContent = `${CONFIG.abre}h–${CONFIG.fecha}h`;
+  const insta = "https://www.instagram.com/" + CONFIG.instagram + "/";
+  $("#link-insta").href = insta; $("#c-insta").href = insta; $("#c-insta").textContent = "@" + CONFIG.instagram;
+  $("#c-zap").href = "https://wa.me/" + CONFIG.whatsapp;
+  $("#c-zap").textContent = foneFmt(CONFIG.whatsapp.replace(/^55/, ""));
+  $("#c-end").textContent = CONFIG.endereco;
+  $("#c-hora").textContent = `todos os dias, das ${CONFIG.abre}h às ${CONFIG.fecha}h`;
+  $("#ano").textContent = new Date().getFullYear();
+  const p = CONFIG.precos;
+  $("#cards-preco").innerHTML = `
+    <div class="card preco"><span class="etq">Seg a sex · dia</span><div class="valor">${brl(p.dia)}<small>/hora</small></div><p>Das ${CONFIG.abre}h às ${CONFIG.noiteAPartir}h</p></div>
+    <div class="card preco destaque"><span class="etq" style="color:#e6c766">Seg a sex · noite</span><div class="valor">${brl(p.noite)}<small style="color:#d8d0bc">/hora</small></div><p>Das ${CONFIG.noiteAPartir}h às ${CONFIG.fecha}h, com iluminação</p></div>
+    <div class="card preco"><span class="etq">Sábado e domingo</span><div class="valor">${brl(p.fimDeSemana)}<small>/hora</small></div><p>O dia todo</p></div>`;
+  const pct = Math.round(CONFIG.sinal.percentual * 100);
+  $("#nota-cancel").textContent = `Para garantir o horário, paga-se ${pct}% de sinal por Pix na hora da reserva; o restante é pago na arena (Pix, cartão ou dinheiro). Cancelando pelo site até ${CONFIG.cancelarAteHoras} horas antes, o sinal é devolvido.`;
+}
+
+/* ===================== agenda do cliente ===================== */
+let diaSel = hoje(), escolha = null;
+if (horas().every(h => jaPassou(diaSel, h))) diaSel = addDias(hoje(), 1);
+function desenharDias() {
+  const el = $("#dias"); el.innerHTML = "";
+  for (let i = 0; i < CONFIG.diasAgenda; i++) {
+    const d = addDias(hoje(), i), dt = parse(d);
+    if (i === 0 && horas().every(h => jaPassou(d, h))) continue;
+    const b = document.createElement("button");
+    b.className = "dia" + (d === diaSel ? " sel" : "");
+    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", d === diaSel);
+    b.innerHTML = `<small>${i === 0 ? "Hoje" : SEM[dt.getDay()]}</small><strong>${pad(dt.getDate())}</strong><small>${pad(dt.getMonth() + 1)}</small>`;
+    b.onclick = () => { diaSel = d; desenharDias(); desenharGrade(); };
+    el.appendChild(b);
+  }
+}
+async function desenharGrade() {
+  const oc = await Dados.ocupados(diaSel);
+  let html = "<thead><tr><th></th>" + CONFIG.quadras.map(q => `<th>${esc(q.nome)}</th>`).join("") + "</tr></thead><tbody>";
+  const lista = horas().filter(h => !jaPassou(diaSel, h));
+  if (!lista.length) { $("#grade").innerHTML = `<tbody><tr><td style="padding:24px;text-align:center;color:var(--cinza)">Os horários de hoje já encerraram. Escolha outro dia.</td></tr></tbody>`; return; }
+  for (const h of lista) {
+    html += `<tr><td class="h">${pad(h)}h</td>`;
+    for (const q of CONFIG.quadras) {
+      const st = oc[q.id + "|" + h];
+      if (jaPassou(diaSel, h)) html += `<td><button class="slot passou" disabled aria-label="${esc(q.nome)} ${h}h: já passou">—</button></td>`;
+      else if (st === "ocup") html += `<td><button class="slot ocup" disabled aria-label="${esc(q.nome)} ${h}h: reservado">Reservado</button></td>`;
+      else if (st === "bloq") html += `<td><button class="slot bloq" disabled aria-label="${esc(q.nome)} ${h}h: indisponível">Indisp.</button></td>`;
+      else html += `<td><button class="slot" data-q="${q.id}" data-h="${h}" aria-label="Reservar ${esc(q.nome)} às ${h}h por ${brl(preco(diaSel, h))}">${brl(preco(diaSel, h)).replace(",00", "")}</button></td>`;
+    }
+    html += "</tr>";
+  }
+  $("#grade").innerHTML = html + "</tbody>";
+}
+$("#grade").addEventListener("click", e => {
+  const b = e.target.closest(".slot[data-q]"); if (!b) return;
+  escolha = { quadra: b.dataset.q, data: diaSel, hora: +b.dataset.h };
+  abrirModal();
+});
+
+/* ===================== modal de reserva ===================== */
+function resumoHTML(r) {
+  return `<dt>Quadra</dt><dd>${esc(nomeQuadra(r.quadra))}</dd><dt>Dia</dt><dd>${dataLonga(r.data)}</dd>
+          <dt>Horário</dt><dd>${pad(r.hora)}h às ${pad(r.hora + 1)}h</dd><dt>Valor</dt><dd>${brl(r.valor ?? preco(r.data, r.hora))}</dd>`;
+}
+function abrirModal() {
+  mostrarPasso("passo-form");
+  $("#resumo").innerHTML = resumoHTML(escolha); $("#res-msg").innerHTML = "";
+  try { const salvo = JSON.parse(localStorage.getItem("beacharena-cliente") || "null"); if (salvo) { $("#f-nome").value ||= salvo.nome; $("#f-fone").value ||= salvo.fone; } } catch (e) {}
+  $("#modal").classList.add("aberto");
+  setTimeout(() => ($("#f-nome").value ? $("#bt-confirmar") : $("#f-nome")).focus(), 50);
+}
+function fecharModal() { $("#modal").classList.remove("aberto"); pararTimer(); }
+document.querySelectorAll("[data-fechar]").forEach(b => b.onclick = fecharModal);
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") fecharModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { fecharModal(); $("#pmodal").classList.remove("aberto"); } });
+mascara($("#f-fone")); mascara($("#b-fone"));
+
+let pixAtual = null, pixTimer = null;
+function mostrarPasso(id) { ["passo-form", "passo-pix", "passo-ok"].forEach(p => $("#" + p).classList.toggle("oculto", p !== id)); }
+function pararTimer() { clearInterval(pixTimer); pixTimer = null; }
+function mostrarPix(r) {
+  pixAtual = r; mostrarPasso("passo-pix"); $("#pix-msg").innerHTML = "";
+  $("#pix-pct").textContent = Math.round(CONFIG.sinal.percentual * 100) + "%";
+  $("#pix-valor").textContent = brl(r.sinal);
+  $("#pix-resto").textContent = `Valor da hora ${brl(r.valor)}. O restante, ${brl(r.valor - r.sinal)}, é pago na arena.`;
+  const cc = pixCopiaCola(r.sinal, r.codigo); $("#pix-cc").value = cc;
+  const box = $("#pix-qr"); box.innerHTML = "";
+  if (window.QRCode) new QRCode(box, { text: cc, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+  else box.innerHTML = '<p style="color:var(--cinza)">QR Code indisponível sem internet. Use o copia e cola.</p>';
+  pararTimer();
+  const tick = async () => {
+    const falta = Date.parse(r.expiraEm) - Date.now();
+    if (falta <= 0) { pararTimer(); await Dados.situacao(r.id); $("#pix-msg").innerHTML = `<div class="msg erro">O prazo terminou e o horário foi liberado. Escolha o horário de novo.</div>`; $("#pix-simular").disabled = true; desenharGrade(); return; }
+    const m = Math.floor(falta / 60000), sg = Math.floor(falta / 1000) % 60; $("#pix-tempo").textContent = pad(m) + ":" + pad(sg);
+  };
+  $("#pix-simular").disabled = false; $("#pix-simular").classList.toggle("oculto", !MODO_DEMO); $("#pix-demo").classList.toggle("oculto", !MODO_DEMO);
+  tick(); pixTimer = setInterval(tick, 1000);
+}
+function mostrarOk(r) {
+  pararTimer();
+  $("#ok-cod").textContent = r.codigo; $("#ok-resumo").innerHTML = resumoHTML(r);
+  $("#ok-pago").textContent = `Sinal de ${brl(r.sinal)} recebido. Restante na arena: ${brl(r.valor - r.sinal)}.`;
+  const txt = `Olá! Reservei pelo site:\n${nomeQuadra(r.quadra)} — ${dataLonga(r.data)}, ${pad(r.hora)}h às ${pad(r.hora + 1)}h\nNome: ${r.nome}\nCódigo: ${r.codigo}\nSinal pago: ${brl(r.sinal)}`;
+  $("#ok-zap").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(txt);
+  mostrarPasso("passo-ok");
+}
+$("#form-res").addEventListener("submit", async e => {
+  e.preventDefault();
+  const bt = $("#bt-confirmar"); bt.disabled = true; $("#res-msg").innerHTML = "";
+  try {
+    const r = await Dados.criarReserva({ ...escolha, nome: $("#f-nome").value, fone: $("#f-fone").value, jogadores: $("#f-jog").value, obs: $("#f-obs").value });
+    try { localStorage.setItem("beacharena-cliente", JSON.stringify({ nome: r.nome, fone: foneFmt(r.fone) })); } catch (e2) {}
+    $("#f-obs").value = "";
+    mostrarPix(r); desenharGrade();
+  } catch (err) {
+    $("#res-msg").innerHTML = `<div class="msg erro">${esc(err.message)}</div>`;
+    if (/reservado/.test(err.message)) desenharGrade();
+  } finally { bt.disabled = false; }
+});
+$("#pix-copiar").onclick = async () => { try { await navigator.clipboard.writeText($("#pix-cc").value); $("#pix-copiar").textContent = "Copiado!"; } catch (e) { $("#pix-cc").select(); } setTimeout(() => $("#pix-copiar").textContent = "Copiar", 2000); };
+$("#pix-simular").onclick = async () => {
+  try { const r = await Dados.confirmarPagamento(pixAtual); mostrarOk(r); desenharGrade(); }
+  catch (err) { $("#pix-msg").innerHTML = `<div class="msg erro">${esc(err.message)}</div>`; }
+};
+$("#pix-desistir").onclick = async () => {
+  if (!confirm("Desistir da reserva? O horário volta a ficar livre.")) return;
+  try { await Dados.cancelar(pixAtual.codigo, pixAtual.fone); } catch (e) {}
+  pararTimer(); fecharModal(); desenharGrade();
+};
+
+/* ===================== minhas reservas ===================== */
+let ultimaBusca = null;
+async function mostrarMinhas() {
+  const { fone, cod } = ultimaBusca;
+  const lista = await Dados.minhas(fone, cod);
+  if (!lista) { $("#busca-msg").innerHTML = `<div class="msg erro">Não encontramos reserva com esse WhatsApp e código.</div>`; $("#lista-minhas").innerHTML = ""; return; }
+  $("#busca-msg").innerHTML = "";
+  $("#lista-minhas").innerHTML = lista.map(r => {
+    const passou = jaPassou(r.data, r.hora), canc = r.status === "cancelada" || r.status === "expirada";
+    const pend = r.status === "pendente";
+    const pill = r.status === "expirada" ? `<span class="pill c">Não paga (expirou)</span>` : canc ? `<span class="pill c">Cancelada</span>` : pend ? `<span class="pill p">Aguardando Pix</span>` : passou ? `<span class="pill p">Concluída</span>` : `<span class="pill v">Confirmada</span>`;
+    return `<div class="res ${canc ? "cancelada" : ""}"><div><div><span class="cod">${r.codigo}</span> ${pill}</div>
+      <strong>${esc(nomeQuadra(r.quadra))}</strong> · ${dataLonga(r.data)} · ${pad(r.hora)}h · ${brl(r.valor)}</div>
+      ${!canc && !passou ? `<button class="bt bt-linha bt-peq" style="color:var(--erro)" data-cancelar="${r.codigo}">Cancelar</button>` : ""}</div>`;
+  }).join("");
+}
+$("#form-busca").addEventListener("submit", e => { e.preventDefault(); ultimaBusca = { fone: $("#b-fone").value, cod: $("#b-cod").value }; mostrarMinhas(); });
+$("#lista-minhas").addEventListener("click", async e => {
+  const b = e.target.closest("[data-cancelar]"); if (!b) return;
+  if (!confirm("Cancelar esta reserva? O horário fica livre para outras pessoas.")) return;
+  try { await Dados.cancelar(b.dataset.cancelar, ultimaBusca.fone); await mostrarMinhas(); desenharGrade(); $("#busca-msg").innerHTML = `<div class="msg ok">Reserva cancelada.</div>`; }
+  catch (err) { $("#busca-msg").innerHTML = `<div class="msg erro">${esc(err.message)}</div>`; }
+});
+
+/* ===================== painel do administrador ===================== */
+let pdata = hoje(), logado = false;
+function rotear() {
+  const ab = location.hash === "#painel";
+  $("#painel").classList.toggle("aberto", ab);
+  document.body.style.overflow = ab ? "hidden" : "";
+  if (ab && logado) desenharPainel();
+}
+window.addEventListener("hashchange", rotear);
+function abrirPainelLogado() { logado = true; $("#form-pin").classList.add("oculto"); $("#painel-corpo").classList.remove("oculto"); $("#p-data").value = pdata; desenharPainel(); }
+$("#form-pin").addEventListener("submit", async e => {
+  e.preventDefault(); $("#pin-msg").innerHTML = "";
+  const { error } = await SB.auth.signInWithPassword({ email: $("#p-email").value.trim(), password: $("#pin").value });
+  if (error) { $("#pin-msg").innerHTML = `<div class="msg erro">E-mail ou senha incorretos.</div>`; return; }
+  const { data: eq } = await SB.rpc("eh_equipe");
+  if (!eq) { await SB.auth.signOut(); $("#pin-msg").innerHTML = `<div class="msg erro">Este usuário não faz parte da equipe.</div>`; return; }
+  $("#pin").value = ""; abrirPainelLogado();
+});
+$("#painel-sair").onclick = async e => { e.preventDefault(); await SB.auth.signOut(); logado = false; $("#form-pin").classList.remove("oculto"); $("#painel-corpo").classList.add("oculto"); location.hash = "#inicio"; };
+$("#p-data").addEventListener("change", e => { if (e.target.value) { pdata = e.target.value; desenharPainel(); } });
+$("#p-hoje").onclick = () => { pdata = hoje(); $("#p-data").value = pdata; desenharPainel(); };
+
+async function desenharPainel() {
+  try { await desenharPainel2(); } catch (e) { $("#kpis").innerHTML = `<div class="msg erro">${esc(e.message)}</div>`; }
+}
+async function desenharPainel2() {
+  const { reservas, bloqueios } = await Dados.dia(pdata);
+  const total = CONFIG.quadras.length * horas().length;
+  const prev = reservas.reduce((s, r) => s + r.valor, 0), rec = reservas.reduce((s, r) => s + (r.pago ? r.valor : r.sinalPago ? r.sinal : 0), 0);
+  $("#kpis").innerHTML = `
+    <div class="kpi"><span>Reservas no dia</span><strong>${reservas.length}</strong></div>
+    <div class="kpi"><span>Ocupação</span><strong>${Math.round(reservas.length / total * 100)}%</strong></div>
+    <div class="kpi"><span>Previsto</span><strong>${brl(prev)}</strong></div>
+    <div class="kpi"><span>Recebido</span><strong>${brl(rec)}</strong></div>`;
+  let html = "<thead><tr><th></th>" + CONFIG.quadras.map(q => `<th>${esc(q.nome)}</th>`).join("") + "</tr></thead><tbody>";
+  for (const h of horas()) {
+    html += `<tr><td class="h">${pad(h)}h</td>`;
+    for (const q of CONFIG.quadras) {
+      const r = reservas.find(x => x.quadra === q.id && x.hora === h);
+      const b = bloqueios.find(x => x.quadra === q.id && x.hora === h);
+      if (r) html += `<td><button class="pslot r ${r.pago ? "pg" : ""} ${r.status === "pendente" ? "pend" : ""}" data-r="${r.id}"><b>${esc(r.nome)}</b>${r.status === "pendente" ? "aguardando Pix" : r.pago ? "✔ pago" : "sinal pago · falta " + brl(r.valor - r.sinal).replace(",00", "")}</button></td>`;
+      else if (b) html += `<td><button class="pslot b" data-b="${q.id}|${h}"><b>${esc(b.motivo)}</b>bloqueado</button></td>`;
+      else html += `<td><button class="pslot" data-l="${q.id}|${h}">livre</button></td>`;
+    }
+    html += "</tr>";
+  }
+  $("#p-grade").innerHTML = html + "</tbody>";
+}
+function pmodal(html) { $("#pmodal-corpo").innerHTML = html; $("#pmodal").classList.add("aberto"); }
+$("#pmodal").addEventListener("click", e => { if (e.target.id === "pmodal" || e.target.closest("[data-pfechar]")) $("#pmodal").classList.remove("aberto"); });
+$("#p-grade").addEventListener("click", async e => {
+  const el = e.target.closest(".pslot"); if (!el) return;
+  if (el.dataset.r) {
+    const { reservas } = await Dados.dia(pdata); const r = reservas.find(x => x.id === +el.dataset.r);
+    const zap = "https://wa.me/55" + r.fone;
+    pmodal(`<h3>${esc(r.nome)}</h3><dl class="resumo">${resumoHTML(r)}<dt>WhatsApp</dt><dd><a href="${zap}" target="_blank" rel="noopener">${foneFmt(r.fone)}</a></dd><dt>Sinal</dt><dd>${r.sinalPago ? brl(r.sinal) + " pago" : "aguardando Pix"}</dd><dt>Jogadores</dt><dd>${r.jogadores}</dd><dt>Código</dt><dd>${r.codigo}</dd>${r.obs ? `<dt>Obs.</dt><dd>${esc(r.obs)}</dd>` : ""}</dl>
+      <div class="acoes"><button class="bt bt-linha bt-peq" style="color:var(--erro)" id="pa-canc">Cancelar reserva</button>
+      <button class="bt bt-mar bt-peq" id="pa-pago">${r.pago ? "Desmarcar pagamento" : "Restante pago na arena"}</button></div>`);
+    $("#pa-pago").onclick = async () => { await Dados.alternarPago(r.id); $("#pmodal").classList.remove("aberto"); desenharPainel(); desenharGrade(); };
+    $("#pa-canc").onclick = async () => { if (confirm("Cancelar a reserva de " + r.nome + "?")) { await Dados.cancelarAdmin(r.id); $("#pmodal").classList.remove("aberto"); desenharPainel(); desenharGrade(); } };
+  } else if (el.dataset.l) {
+    const [q, h] = el.dataset.l.split("|");
+    pmodal(`<h3>Bloquear horário</h3><p>${esc(nomeQuadra(q))} · ${dataLonga(pdata)} · ${pad(h)}h</p>
+      <label for="pa-mot">Motivo</label><select id="pa-mot"><option>Aula</option><option>Manutenção</option><option>Evento</option><option>Mensalista</option><option>Reservado por telefone</option></select>
+      <div class="acoes"><button class="bt bt-linha bt-peq" style="color:var(--cinza)" data-pfechar>Voltar</button><button class="bt bt-mar bt-peq" id="pa-bloq">Bloquear</button></div>`);
+    $("#pa-bloq").onclick = async () => { await Dados.bloquear(q, pdata, +h, $("#pa-mot").value); $("#pmodal").classList.remove("aberto"); desenharPainel(); desenharGrade(); };
+  } else if (el.dataset.b) {
+    const [q, h] = el.dataset.b.split("|");
+    if (confirm("Liberar este horário?")) { await Dados.desbloquear(q, pdata, +h); desenharPainel(); desenharGrade(); }
+  }
+});
+
+/* ===================== início ===================== */
+(async () => {
+  try { await carregarConfig(); } catch (e) { console.warn("config", e); }
+  if (!MODO_DEMO) $(".demo").classList.add("oculto");
+  preencherTextos(); desenharDias(); desenharGrade();
+  try { const { data } = await SB.auth.getSession(); if (data.session && (await SB.rpc("eh_equipe")).data) abrirPainelLogado(); } catch (e) {}
+  rotear();
+})();
+setInterval(() => { if (!document.hidden) desenharGrade(); }, 60000);
+</script>
+</body>
+</html>
