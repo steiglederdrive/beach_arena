@@ -10,7 +10,7 @@
 <link rel="icon" href="img/seu-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --mar:#161513; --mar-esc:#0b0b0a; --mar-claro:#f6efdc;
@@ -174,6 +174,184 @@ footer a{color:#fff}
 
 .demo{position:fixed;left:12px;bottom:12px;z-index:30;background:var(--tinta);color:#fff;font-size:.78rem;padding:6px 12px;border-radius:999px;opacity:.85}
 .oculto{display:none!important}
+
+/* ===================== TEMA MODERNO ===================== */
+:root{
+  --fonte-titulo:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --fonte-texto:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ouro-1:#e3c25a; --ouro-2:#c9a227; --ouro-3:#a8861a;
+  --raio:20px; --sombra:0 1px 2px rgba(20,18,12,.05),0 12px 32px -12px rgba(20,18,12,.18);
+  --sombra-forte:0 2px 4px rgba(20,18,12,.06),0 24px 48px -16px rgba(20,18,12,.28);
+}
+body{font-family:var(--fonte-texto);font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:-.005em}
+h1,h2,h3,.marca,.valor,.numeros strong,.kpi strong,.codigo-grande,.dia strong,.valor-sinal{font-family:var(--fonte-titulo)}
+h2{font-size:clamp(1.9rem,4.4vw,2.8rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+h3{letter-spacing:-.02em}
+.sec{padding:88px 0}
+.sec-tit{margin-bottom:40px}
+.sec-tit p{font-size:1.05rem;margin-top:10px}
+.etq{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.14em;color:var(--sol-esc)}
+.etq::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor;opacity:.8}
+::selection{background:#f1dc9a;color:#111}
+
+/* botões */
+.bt{gap:10px;padding:12px 22px;border-radius:14px;font-weight:600;letter-spacing:-.005em;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background .18s,border-color .18s,color .18s;-webkit-tap-highlight-color:transparent}
+.bt:hover{transform:translateY(-1px)}
+.bt:active{transform:translateY(0) scale(.98)}
+.bt:focus-visible,.slot:focus-visible,.dia:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f1dc9a;outline-offset:2px}
+.bt-grande{padding:16px 26px;font-size:1.02rem}
+.bt-sol{background:linear-gradient(180deg,var(--ouro-1),var(--ouro-2));color:#17140c;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px -8px rgba(201,162,39,.75)}
+.bt-sol:hover{background:linear-gradient(180deg,#ebcd6a,#d1ab2e);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 26px -8px rgba(201,162,39,.85)}
+.bt-sol svg{transition:transform .18s}
+.bt-sol:hover svg{transform:translateX(3px)}
+.bt-mar{background:#17140c;color:#fff;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+.bt-mar:hover{background:#000}
+.bt-linha{border:1.5px solid var(--linha);background:#fff;color:var(--tinta)}
+.bt-linha:hover{border-color:#cfc6b2}
+.bt-vidro{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bt-vidro:hover{background:rgba(255,255,255,.18)}
+.bt-peq{padding:9px 16px;font-size:.88rem;border-radius:12px}
+
+/* topo do site */
+.topo{background:rgba(253,251,246,.78);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid rgba(20,18,12,.06);transition:box-shadow .2s,background .2s}
+.topo.rolou{background:rgba(253,251,246,.92);box-shadow:0 6px 24px -12px rgba(20,18,12,.25)}
+.topo .cx{height:72px}
+.marca{font-size:1.2rem;font-weight:800;letter-spacing:-.02em}
+.marca b{color:var(--ouro-2)}
+.menu{gap:6px}
+.menu a:not(.bt){padding:8px 14px;border-radius:10px;font-weight:500;font-size:.95rem;color:#4b4a44;transition:background .15s,color .15s}
+.menu a:not(.bt):hover{background:rgba(20,18,12,.05);color:#111}
+.menu .bt{margin-left:8px}
+
+/* hero */
+.hero{padding-top:112px}
+.hero h1{font-size:clamp(2.7rem,7.4vw,5.4rem);font-weight:800;letter-spacing:-.045em;line-height:.98;margin:18px 0 22px}
+.hero h1 span{background:linear-gradient(180deg,#f3dc8a,#d9b53e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.18rem;line-height:1.6;color:rgba(255,255,255,.82);opacity:1;max-width:540px}
+.hero .acoes{gap:12px;margin-bottom:56px}
+.selo{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.85rem;font-weight:500;color:#fff;margin-right:12px}
+.selo i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25);animation:pulsa 2s infinite}
+@keyframes pulsa{50%{box-shadow:0 0 0 7px rgba(74,222,128,0)}}
+.etq-hero{color:#e6c766;margin-top:14px}
+.numeros{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;box-shadow:none;border-radius:20px;padding:22px 8px;margin:0 0 56px;max-width:560px}
+.numeros div+div{border-left:1px solid rgba(255,255,255,.14)}
+.numeros strong{color:#fff;font-size:1.9rem;letter-spacing:-.03em}
+.numeros span{color:rgba(255,255,255,.7);font-size:.85rem}
+.areia{padding-top:24px}
+
+/* cartões */
+.card{border-radius:var(--raio);border:1px solid rgba(20,18,12,.07);box-shadow:var(--sombra);padding:28px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.grade3 .card:hover{transform:translateY(-3px);box-shadow:var(--sombra-forte)}
+.card .ic{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#fbf1cf,#f1dc9a);color:#6b5410;box-shadow:inset 0 1px 0 #fff}
+.card h3{font-size:1.25rem;margin-top:4px}
+.card p{line-height:1.6}
+
+/* preços */
+.preco{position:relative;gap:10px}
+.preco .valor{font-size:2.6rem;letter-spacing:-.04em;color:#17140c}
+.preco .valor small{font-family:var(--fonte-texto);font-size:.95rem;letter-spacing:0}
+.preco.destaque{background:radial-gradient(120% 120% at 0% 0%,#2b2516 0%,#14120d 60%);border:1px solid rgba(227,194,90,.45);box-shadow:0 0 0 1px rgba(227,194,90,.15),0 24px 48px -16px rgba(20,18,12,.5)}
+.preco.destaque .valor{color:#fff}
+.selo-card{position:absolute;top:-12px;right:20px;background:linear-gradient(180deg,var(--ouro-1),var(--ouro-2));color:#17140c;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(201,162,39,.8)}
+.nota{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid rgba(20,18,12,.07);border-radius:14px;padding:14px 16px;margin-top:22px;color:#4b4a44}
+.nota::before{content:"i";flex:0 0 22px;height:22px;border-radius:50%;background:#17140c;color:#fff;font:700 .8rem/22px var(--fonte-titulo);text-align:center}
+
+/* agenda */
+.agenda{border-radius:24px;border:1px solid rgba(20,18,12,.07);box-shadow:var(--sombra-forte);padding:24px}
+.dias{gap:10px;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.dia{width:72px;border-radius:16px;border:1px solid rgba(20,18,12,.1);padding:10px 4px;scroll-snap-align:start;transition:transform .15s,border-color .15s,background .15s}
+.dia:hover{border-color:#cfc6b2;transform:translateY(-1px)}
+.dia strong{font-size:1.45rem;letter-spacing:-.03em}
+.dia small{letter-spacing:.06em}
+.dia.sel{background:#17140c;border-color:#17140c;box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}
+.dia.sel small{color:#e6c766}
+.legenda{gap:10px}
+.legenda span{display:inline-flex;align-items:center;background:#faf8f3;border:1px solid rgba(20,18,12,.06);padding:6px 12px;border-radius:999px}
+.legenda i{border-radius:50%;width:12px;height:12px}
+.tab{border-spacing:8px}
+.tab th{font-family:var(--fonte-titulo);font-size:.95rem;color:#17140c;letter-spacing:-.01em}
+.tab td.h{font-family:var(--fonte-titulo);color:#17140c}
+.slot{min-height:48px;border-radius:14px;border:1px solid #cfe8da;background:linear-gradient(180deg,#f4fcf7,#e9f8ef);font-weight:700;transition:transform .15s,box-shadow .15s,background .15s}
+.slot:hover{background:linear-gradient(180deg,#22a35a,#1a8a4b);border-color:#1a8a4b;box-shadow:0 8px 18px -8px rgba(26,138,75,.7);transform:translateY(-1px)}
+.slot.ocup{background:#f6f4ef;border-color:transparent;color:#aaa395}
+.slot.bloq{border-color:transparent}
+.slot.passou{border-color:#ece8df}
+.slot.ocup:hover,.slot.bloq:hover,.slot.passou:hover{transform:none;box-shadow:none}
+
+/* formulários */
+label{font-weight:600;font-size:.88rem;color:#2a2823}
+input,select,textarea{border-radius:14px;border:1px solid #e3ddd0;padding:13px 15px;background:#fff;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:#d3cab6}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ouro-2);box-shadow:0 0 0 4px rgba(227,194,90,.28)}
+.msg{border-radius:14px}
+
+/* minhas reservas */
+#minhas{background:linear-gradient(180deg,#f6efdc,#fdfbf6)}
+.res{border-radius:18px;border:1px solid rgba(20,18,12,.07);box-shadow:var(--sombra);padding:18px 20px}
+.pill{padding:3px 11px}
+
+/* contato */
+.mapa{border-radius:24px;border:1px solid rgba(20,18,12,.08);background:radial-gradient(120% 100% at 0% 0%,#f6efdc,#efe6cf)}
+
+/* rodapé */
+footer{background:#0f0e0b;color:#bdb6a6;padding:56px 0 28px}
+.rodape{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08)}
+.rodape-marca{display:flex;align-items:center;gap:14px}
+.rodape-marca img{border-radius:50%}
+.rodape-marca strong{display:block;font-family:var(--fonte-titulo);color:#fff;font-size:1.2rem;letter-spacing:-.02em}
+.rodape-marca strong b{color:var(--ouro-1)}
+.rodape-marca span{font-size:.88rem}
+.rodape-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.rodape-links a{color:#d9d3c4;text-decoration:none;font-size:.93rem}
+.rodape-links a:hover{color:#fff}
+.rodape-fim{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;font-size:.82rem}
+.rodape-fim a{color:#d9d3c4}
+
+/* janelas (modal) */
+.fundo-modal{background:rgba(12,11,9,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal{border-radius:26px;padding:28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);animation:surge .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes surge{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.modal h3{font-size:1.55rem}
+.resumo{background:#faf6ea;border:1px solid #efe5c8;border-radius:16px;padding:16px}
+.codigo-grande{background:#17140c;color:#f1dc9a;border-radius:16px;letter-spacing:.16em}
+@media (max-width:640px){
+  .fundo-modal{align-items:flex-end;padding:0}
+  .modal{border-radius:26px 26px 0 0;max-height:94vh;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:sobe .28s cubic-bezier(.2,.8,.2,1)}
+  .modal::before{content:"";display:block;width:42px;height:5px;border-radius:3px;background:#e3ddd0;margin:-8px auto 16px}
+  @keyframes sobe{from{transform:translateY(40px);opacity:.4}}
+  .modal .acoes{flex-direction:column-reverse}
+  .modal .acoes .bt{width:100%}
+  .hero{padding-top:56px}
+  .hero .acoes .bt{flex:1 1 auto}
+  .numeros{padding:16px 4px}
+  .numeros strong{font-size:1.45rem}
+  .sec{padding:64px 0}
+  .card{padding:22px}
+}
+
+/* painel */
+.painel-topo{background:#0f0e0b}
+.kpi{border-radius:18px;border:1px solid rgba(20,18,12,.07);box-shadow:var(--sombra);padding:16px 18px}
+.kpi strong{font-size:1.7rem;letter-spacing:-.03em;color:#17140c}
+.pslot{border-radius:12px}
+.login-painel{border-radius:24px}
+
+/* entrada suave ao rolar */
+.revela{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.revela.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}}
+
+/* ajustes finos */
+.menu a.bt-sol,.menu a.bt-sol:hover{color:#17140c}
+section[id],#painel{scroll-margin-top:84px}
+select{appearance:none;-webkit-appearance:none;min-height:50px;padding-right:42px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2317140c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+@media (max-width:640px){
+  .etq-hero{display:none}
+  .selo{margin-bottom:6px}
+  .hero p.lead{font-size:1.05rem}
+  .hero h1{margin-top:14px}
+}
+.demo{left:auto;right:14px;bottom:14px;border-radius:999px;background:rgba(15,14,11,.86);backdrop-filter:blur(8px);font-size:.75rem;padding:6px 12px}
 </style>
 </head>
 <body>
@@ -197,12 +375,14 @@ footer a{color:#fff}
 <section class="hero" id="inicio">
   <div class="cx">
     <div>
-      <span class="etq" style="color:#e6c766">Beach tennis · Futevôlei · Vôlei de praia</span>
+      <span class="selo"><i></i>Agenda aberta · reserve online</span>
+      <span class="etq etq-hero">Beach tennis · Futevôlei · Vôlei de praia</span>
       <h1>Seu jogo começa <span>na areia.</span></h1>
       <p class="lead">Quadras de areia com iluminação para jogar de dia ou à noite. Veja os horários livres e reserve em menos de um minuto.</p>
       <div class="acoes">
-        <a class="bt bt-sol" href="#agendar">Agendar quadra</a>
-        <a class="bt bt-linha" id="link-insta" href="#" target="_blank" rel="noopener">Ver no Instagram</a>
+        <a class="bt bt-sol bt-grande" href="#agendar">Agendar quadra <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="bt bt-vidro bt-grande" href="#precos">Ver preços</a>
+        <a class="bt bt-vidro bt-grande" id="link-insta" href="#" target="_blank" rel="noopener">Instagram</a>
       </div>
       <div class="numeros">
         <div><strong id="n-quadras">3</strong><span>quadras</span></div>
@@ -289,14 +469,23 @@ footer a{color:#fff}
       <p><strong>Instagram:</strong> <a id="c-insta" href="#" target="_blank" rel="noopener"></a></p>
       <a class="bt bt-sol" href="#agendar" style="margin-top:8px">Agendar agora</a>
     </div>
-    <div class="mapa">Mapa do Google<br><small>(entra aqui quando tivermos o endereço)</small></div>
+    <div class="mapa">Mapa da arena (Google Maps)<br><small>aparece aqui com o endereço do cliente</small></div>
   </div>
 </section>
 
 <footer>
-  <div class="cx">
-    <span>© <span id="ano"></span> Sua Arena · Modelo de demonstração<br><small style="opacity:.7">Foto: <a href="https://commons.wikimedia.org/wiki/File:Beachtenis_na_Kapitolu.JPG" target="_blank" rel="noopener">SonSanchez / Wikimedia Commons</a>, licença <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></small></span>
-    <a href="#painel">Área do administrador</a>
+  <div class="cx rodape">
+    <div class="rodape-marca">
+      <img src="img/seu-logo.svg" alt="" width="44" height="44">
+      <div><strong>SUA <b>ARENA</b></strong><span>Quadras de areia · reservas online</span></div>
+    </div>
+    <nav class="rodape-links" aria-label="Rodapé">
+      <a href="#agendar">Agendar</a><a href="#precos">Preços</a><a href="#minhas">Minhas reservas</a><a href="#contato">Contato</a><a href="#painel">Área do administrador</a>
+    </nav>
+  </div>
+  <div class="cx rodape-fim">
+    <span>© <span id="ano"></span> Sua Arena · Modelo de demonstração</span>
+    <small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Beachtenis_na_Kapitolu.JPG" target="_blank" rel="noopener">SonSanchez / Wikimedia Commons</a>, licença <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></small>
   </div>
 </footer>
 
@@ -514,7 +703,7 @@ function preencherTextos() {
   const p = CONFIG.precos;
   $("#cards-preco").innerHTML = `
     <div class="card preco"><span class="etq">Seg a sex · dia</span><div class="valor">${brl(p.dia)}<small>/hora</small></div><p>Das ${CONFIG.abre}h às ${CONFIG.noiteAPartir}h</p></div>
-    <div class="card preco destaque"><span class="etq" style="color:#e6c766">Seg a sex · noite</span><div class="valor">${brl(p.noite)}<small style="color:#d8d0bc">/hora</small></div><p>Das ${CONFIG.noiteAPartir}h às ${CONFIG.fecha}h, com iluminação</p></div>
+    <div class="card preco destaque"><span class="selo-card">Mais procurado</span><span class="etq" style="color:#e6c766">Seg a sex · noite</span><div class="valor">${brl(p.noite)}<small style="color:#d8d0bc">/hora</small></div><p>Das ${CONFIG.noiteAPartir}h às ${CONFIG.fecha}h, com iluminação</p></div>
     <div class="card preco"><span class="etq">Sábado e domingo</span><div class="valor">${brl(p.fimDeSemana)}<small>/hora</small></div><p>O dia todo</p></div>`;
   const pct = Math.round(CONFIG.sinal.percentual * 100);
   $("#nota-cancel").textContent = `Para garantir o horário, paga-se ${pct}% de sinal por Pix na hora da reserva; o restante é pago na arena (Pix, cartão ou dinheiro). Cancelando pelo site até ${CONFIG.cancelarAteHoras} horas antes, o sinal é devolvido.`;
@@ -531,7 +720,7 @@ function desenharDias() {
     const b = document.createElement("button");
     b.className = "dia" + (d === diaSel ? " sel" : "");
     b.setAttribute("role", "tab"); b.setAttribute("aria-selected", d === diaSel);
-    b.innerHTML = `<small>${i === 0 ? "Hoje" : SEM[dt.getDay()]}</small><strong>${pad(dt.getDate())}</strong><small>${pad(dt.getMonth() + 1)}</small>`;
+    b.innerHTML = `<small>${i === 0 ? "Hoje" : SEM[dt.getDay()]}</small><strong>${pad(dt.getDate())}</strong><small>${["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][dt.getMonth()]}</small>`;
     b.onclick = () => { diaSel = d; desenharDias(); desenharGrade(); };
     el.appendChild(b);
   }
@@ -726,6 +915,18 @@ $("#p-grade").addEventListener("click", async e => {
     if (confirm("Liberar este horário?")) { await Dados.desbloquear(q, pdata, +h); desenharPainel(); desenharGrade(); }
   }
 });
+
+
+/* ===================== efeitos de interface ===================== */
+addEventListener("scroll", () => $(".topo").classList.toggle("rolou", scrollY > 8), { passive: true });
+(() => {
+  const alvos = document.querySelectorAll(".sec-tit, .grade3 .card, .agenda, .busca, .contato > *");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  alvos.forEach(el => el.classList.add("revela"));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  alvos.forEach((el, i) => { el.style.transitionDelay = (el.matches(".grade3 .card") ? (i % 3) * 70 : 0) + "ms"; io.observe(el); });
+  setTimeout(() => alvos.forEach(el => el.classList.add("visivel")), 2500);   // garantia: nada fica escondido
+})();
 
 /* ===================== início ===================== */
 (async () => {

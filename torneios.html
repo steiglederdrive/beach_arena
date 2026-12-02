@@ -9,7 +9,7 @@
 <link rel="icon" href="img/seu-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --mar:#161513; --mar-esc:#0b0b0a; --mar-claro:#f6efdc;
@@ -156,6 +156,39 @@ main{padding:24px 0 60px}
 .tlista .it .hr{font-weight:800;color:#e6c766;min-width:60px}
 .fechar-telao{position:fixed;top:12px;right:14px;z-index:61;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;padding:6px 14px}
 .demo{position:fixed;left:12px;bottom:12px;z-index:30;background:var(--tinta);color:#fff;font-size:.78rem;padding:6px 12px;border-radius:999px;opacity:.85}
+
+/* ===================== TEMA MODERNO ===================== */
+:root{--fonte-titulo:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--fonte-texto:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;--ouro-1:#e3c25a;--ouro-2:#c9a227;
+  --sombra:0 1px 2px rgba(20,18,12,.05),0 12px 32px -12px rgba(20,18,12,.18)}
+body{font-family:var(--fonte-texto);-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+h1,h2,h3,.campeao strong,.telao h1,.relogio,.qv .sets b,.kpi strong{font-family:var(--fonte-titulo)}
+h1{font-weight:800;letter-spacing:-.035em}
+.topo{background:#0f0e0b}
+.topo nav a{padding:6px 10px;border-radius:10px}.topo nav a:hover{background:rgba(255,255,255,.08)}
+.bt{border-radius:14px;padding:11px 20px;font-weight:600;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background .18s}
+.bt:hover{transform:translateY(-1px)}.bt:active{transform:scale(.98)}
+.bt:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #f1dc9a;outline-offset:2px}
+.bt-sol{background:linear-gradient(180deg,var(--ouro-1),var(--ouro-2));color:#17140c;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px -8px rgba(201,162,39,.75)}
+.bt-mar{background:#17140c;color:#fff}.bt-mar:hover{background:#000}
+.bt-linha{border:1px solid #e3ddd0}
+.bt-peq{padding:8px 14px;border-radius:12px}
+.card{border-radius:20px;border:1px solid rgba(20,18,12,.07);box-shadow:var(--sombra);padding:24px}
+.tcard:hover{box-shadow:0 2px 4px rgba(20,18,12,.06),0 24px 48px -16px rgba(20,18,12,.28)}
+.cat{border-radius:12px;border:1px solid #e3ddd0;padding:8px 16px}
+.cat.sel{background:#17140c;border-color:#17140c}
+.aba{font-weight:600}.aba.sel{color:#17140c;border-bottom-color:var(--ouro-2)}
+input,select,textarea{border-radius:14px;border:1px solid #e3ddd0;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ouro-2);box-shadow:0 0 0 4px rgba(227,194,90,.28)}
+.dupla,.jogo{border-radius:16px;border:1px solid rgba(20,18,12,.07);box-shadow:0 1px 2px rgba(20,18,12,.04)}
+.jogo:hover{border-color:#d3cab6;box-shadow:var(--sombra)}
+.mjogo{border-radius:14px;border:1px solid #e3ddd0;box-shadow:0 1px 2px rgba(20,18,12,.04)}
+.mjogo:hover{border-color:var(--ouro-2)}
+.pos{font-family:var(--fonte-titulo)}
+.fundo-modal{background:rgba(12,11,9,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal{border-radius:26px;padding:26px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+@media (max-width:640px){.fundo-modal{align-items:flex-end;padding:0}.modal{border-radius:26px 26px 0 0;max-height:94vh}}
+.campeao{border-radius:20px}
+.demo{left:auto;right:14px;bottom:14px;background:rgba(15,14,11,.86);font-size:.75rem}
 </style>
 </head>
 <body>
